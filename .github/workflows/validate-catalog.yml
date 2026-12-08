@@ -1,0 +1,47 @@
+name: Validate catalog
+
+on:
+  pull_request:
+    paths:
+      - "registry.json"
+      - "schema/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+    paths:
+      - "registry.json"
+      - "schema/**"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test the validator
+        run: node --test scripts/validate.test.mjs
+
+      - name: Validate the registry
+        run: node scripts/validate.mjs
+
+      - name: Reject an already published version with another hash
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$BASE_REF"
+          if git show "origin/$BASE_REF:registry.json" > .base-registry.json 2>/dev/null; then
+            node scripts/validate.mjs registry.json .base-registry.json
+          else
+            echo 'The catalog did not exist in the base branch; immutability check skipped.'
+          fi

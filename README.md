@@ -1,0 +1,113 @@
+# Playnux Catalog
+
+Official catalog of Playnux plugins and themes. The application only accepts what
+is in this `registry.json`, with the **exact version** and **exact SHA-256**
+approved when the Pull Request is merged.
+
+## What goes into the catalog
+
+The catalog lists only **external** plugins and themes already published as an
+artifact in a Release. Playnux embeds only local/manual support; stores and
+metadata are installed as `plugin.so` and loaded at runtime.
+
+## `registry.json` format
+
+```json
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "store-x",
+      "name": "Store X",
+      "category": "store",
+      "version": "1.2.0",
+      "downloadUrl": "https://github.com/acme/playnux-plugins/releases/download/store-x-v1.2.0/store-x-1.2.0.zip",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "acme/playnux-plugins",
+      "author": "Acme",
+      "description": "Store X for Playnux.",
+      "homepage": "https://github.com/acme/playnux-plugins",
+      "icon": "https://github.com/acme/playnux-plugins/raw/main/store-x.png",
+      "updated": "2026-12-04"
+    }
+  ]
+}
+```
+
+Required fields: `id`, `name`, `category`, `version`, `downloadUrl`, `sha256`.
+`repository`, `description`, and `homepage` are recommended.
+
+`author`, `icon`, and `updated` are optional and feed the store card: `author`
+is the person or team, `icon` is an HTTPS URL of a square image, and `updated`
+is the release date (`YYYY-MM-DD`) shown as the last update.
+
+- `id`: unique forever. Lowercase letters, numbers, `.`, `-`, and `_`.
+- `category`: `store`, `metadata`, `misc`, or `theme`. Manifest `utility` and
+  `compatibility` plugins are published as `misc`.
+- `version`: exact SemVer, without `v` (`1.2.0`, `2.0.0-beta.1`).
+- `downloadUrl`: direct HTTPS URL of the Release artifact.
+- `sha256`: 64 **lowercase** hex characters for the exact file.
+
+The full JSON Schema is in [`schema/registry.schema.json`](schema/registry.schema.json).
+
+## Several plugins in the same repository
+
+This is allowed and encouraged. Each item has its own entry, even when all of them
+point to `acme/playnux-plugins`:
+
+```json
+{
+  "schemaVersion": 1,
+  "entries": [
+    { "id": "store-x", "category": "store", "repository": "acme/playnux-plugins", "...": "..." },
+    { "id": "meta-y", "category": "metadata", "repository": "acme/playnux-plugins", "...": "..." },
+    { "id": "theme-z", "category": "theme", "repository": "acme/playnux-plugins", "...": "..." }
+  ]
+}
+```
+
+The `id` is the identity; the repository is only the origin. One PR can add or
+update several items from the same repository, as long as each item has its own
+artifact, version, and hash.
+
+## Update rules (anti-tampering)
+
+1. Every change goes through a Pull Request.
+2. CI runs `node scripts/validate.mjs` and rejects an invalid version, invalid
+   hash, duplicate id, HTTP URL, or unknown category.
+3. CI compares against the base branch's `registry.json` and rejects:
+   - the same version with a different hash or URL;
+   - a version downgrade.
+4. To update, bump the version, build a new artifact, compute the SHA-256, and open
+   a PR. The old version remains untouched.
+5. Playnux downloads only the URL and hash from the entry. If the file changes,
+   the hash does not match and installation is rejected.
+
+```bash
+sha256sum store-x-1.2.0.zip
+```
+
+## Testing locally
+
+```bash
+node scripts/validate.mjs
+node --test scripts/validate.test.mjs
+```
+
+To simulate the immutability check, download the registry from `main` to a
+temporary file and pass it as the second argument:
+
+```bash
+node scripts/validate.mjs registry.json .base-registry.json
+```
+
+## Folders
+
+- [`schema/`](schema/) — JSON Schema for the registry.
+- [`scripts/`](scripts/) — validator and tests used by CI.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — PR step-by-step and checklist.
+- [`SECURITY.md`](SECURITY.md) — what the catalog guarantees and what it does
+  not.
+
+Templates, contracts, and `make pack` live in the **Playnux-SDK** repository,
+not in the catalog. This repository only contains what was approved.

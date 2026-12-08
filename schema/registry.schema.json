@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playnux.dev/catalog/registry.schema.json",
+  "title": "Playnux Catalog Registry",
+  "description": "List of approved plugins and themes. Several items may point to the same repository; each item has its own artifact, version, and hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "version",
+        "downloadUrl",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+          "description": "Unique and stable identifier. It cannot be reused by another project."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "enum": [
+            "store",
+            "metadata",
+            "misc",
+            "theme"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+          "description": "Exact SemVer, without a v prefix. A published version can never be reused with another hash."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Direct HTTPS URL of the artifact approved in the Release."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase SHA-256 of the exact artifact approved in the PR."
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "description": "Source repository (owner/repo). Several plugins/themes can share the same repository."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Person or team shown on the store card."
+        },
+        "icon": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Square artwork shown on the store card."
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Release date shown as the last update (YYYY-MM-DD)."
+        }
+      }
+    }
+  }
+}
