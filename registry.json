@@ -1,4 +1,122 @@
 {
   "schemaVersion": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "anticheat",
+      "name": "Anti-Cheat",
+      "category": "misc",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/anticheat-0.1.0-alpha.zip",
+      "sha256": "150fa4718e6a1731d96b02a4fe459a67bcb32a425a98131f8e3a0288d5d5f839",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Anti-cheat status on Linux for PC games.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "emulation",
+      "name": "Emulation",
+      "category": "store",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/emulation-0.1.0-alpha.zip",
+      "sha256": "8a2b23e4a9914422571319907ae8dd99ae3a78b5d1b7848f261423ffc52c09ec",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Emulator catalog and ROM folders.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games",
+      "category": "store",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/epic-0.1.0-alpha.zip",
+      "sha256": "3a775ae236f1b90500795f5587b2a075288a4837cbb581c5e7c3d4b85c67152b",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Epic library through Heroic/Legendary and web sign-in.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "gog",
+      "name": "GOG",
+      "category": "store",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/gog-0.1.0-alpha.zip",
+      "sha256": "e47946b5f3e48d3e4647424888befff331c375dae0ed63a42528e0f940bff7a3",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "GOG library through Heroic, with web sign-in.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "igdb",
+      "name": "IGDB",
+      "category": "metadata",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/igdb-0.1.0-alpha.zip",
+      "sha256": "b11702a5eddf769ee1f928a91dcb90f938e4069343abed4a50cce0189b6d7630",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Synopsis, dates, genres, companies, ratings, and trailers from IGDB.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "protondb",
+      "name": "ProtonDB",
+      "category": "misc",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/protondb-0.1.0-alpha.zip",
+      "sha256": "a0d08ca9a81ab94c13b8a159a08df5f126fdf3127856ce71b5b6c2259d94a873",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Community reports and the best Proton version for Steam games.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "category": "store",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/steam-0.1.0-alpha.zip",
+      "sha256": "c68eebce89551b7875f536d30d8d62c54823dc4d4cd09f38d9ab424911b99e8f",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Local Steam library and web sign-in.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "steamgriddb",
+      "name": "SteamGridDB",
+      "category": "metadata",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/steamgriddb-0.1.0-alpha.zip",
+      "sha256": "b6864aba5d2e18ed011ff6533dbe51f25c80442de827d34568921b2177c9555a",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Covers, backgrounds, logos, and icons from SteamGridDB.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox",
+      "category": "store",
+      "version": "0.1.0-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v0.1.0-alpha/xbox-0.1.0-alpha.zip",
+      "sha256": "d0d22ca201914b3d8eef1ffe91ccf46946c00c7aba3f78cd60255a6c5db51727",
+      "repository": "playnux-launcher/playnux-plugins",
+      "author": "Playnux",
+      "description": "Xbox library through Microsoft Store.",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "updated": "2026-12-11"
+    }
+  ]
 }
