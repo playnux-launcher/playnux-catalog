@@ -40,6 +40,41 @@ Required fields: `id`, `name`, `category`, `version`, `downloadUrl`, `sha256`.
 `author`, `icon`, and `updated` are optional and feed the store card: `author`
 is the person or team, `icon` is an HTTPS URL of a square image, and `updated`
 is the release date (`YYYY-MM-DD`) shown as the last update.
+`reviewStatus` and `reviewVersion` are normally omitted. Set them to
+`"investigating"` and the exact current package version when maintainers have
+started a broader review after repeated reports; Playnux then displays a warning
+while leaving the download available. The warning automatically expires when a
+new version is published because its version no longer matches. Keep it on the
+new version only if the investigation still applies; remove it after resolution.
+
+## Plugin and theme reports
+
+The Playnux settings page opens a report as a GitHub issue. When the entry
+declares a GitHub repository (`repository`, falling back to `homepage`), the
+issue opens in that repository's new-issue page. Otherwise it opens here in the
+catalog repository with the `plugin_report.md` template. A package repository
+receives the same prefilled text but not the catalog template, which only exists
+here.
+
+Every report is prefilled with the package name, ID, category, installed
+version, Playnux version, operating system, whether the package is listed in the
+official catalog, the declared repository, and system details (processor
+threads, graphics card, screen, and language). Up to three recent Playnux
+errors are included when available. The description is left for the user to
+write. To prefill GitHub's form, Playnux puts this content in the issue page
+URL. Opening that page sends the URL, including its prefilled content, to
+GitHub before the issue is submitted; the content is not sent to Playnux's
+servers. Review the URL and form before submitting, and do not include secrets
+or other sensitive information in a report.
+
+Reports are reviewed by maintainers; issue counts are checked
+manually because the catalog has no report service. Two independent reports
+start a quiet recheck. If further reports arrive while it is being checked,
+maintainers can set `reviewStatus` to `investigating` and `reviewVersion` to the
+current version in a registry PR so the store shows a warning. This status never
+blocks downloads. A new package version starts a new report cycle; its version
+will no longer match `reviewVersion`, so the old warning clears automatically.
+Keep the warning on the new version only if the investigation still applies.
 
 - `id`: unique forever. Lowercase letters, numbers, `.`, `-`, and `_`.
 - `category`: `store`, `metadata`, `misc`, or `theme`. Manifest `utility` and
