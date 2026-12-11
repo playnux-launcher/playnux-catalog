@@ -9,7 +9,7 @@
 - [ ] Does the `id` already exist? If so, it is the **same** project and you
       bumped the version.
 - [ ] Is the `id` new? Check that nobody else uses that identifier.
-- [ ] You read the contracts and limits in the **Playnux-SDK** repository
+- [ ] You read the contracts and limits in the [**Playnux-SDK**](https://github.com/playnux-launcher/playnux-SDK) repository
       (`docs/CONTRACTS.md`) and used `make pack` to generate the hash.
 
 ## Step by step

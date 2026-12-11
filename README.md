@@ -21,13 +21,13 @@ metadata are installed as `plugin.so` and loaded at runtime.
       "name": "Store X",
       "category": "store",
       "version": "1.2.0",
-      "downloadUrl": "https://github.com/acme/playnux-plugins/releases/download/store-x-v1.2.0/store-x-1.2.0.zip",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/v1.2.0/store-x-1.2.0.zip",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "repository": "acme/playnux-plugins",
+      "repository": "playnux-launcher/playnux-plugins",
       "author": "Acme",
       "description": "Store X for Playnux.",
-      "homepage": "https://github.com/acme/playnux-plugins",
-      "icon": "https://github.com/acme/playnux-plugins/raw/main/store-x.png",
+      "homepage": "https://github.com/playnux-launcher/playnux-plugins",
+      "icon": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/store-x.png",
       "updated": "2026-12-04"
     }
   ]
@@ -88,15 +88,15 @@ The full JSON Schema is in [`schema/registry.schema.json`](schema/registry.schem
 ## Several plugins in the same repository
 
 This is allowed and encouraged. Each item has its own entry, even when all of them
-point to `acme/playnux-plugins`:
+point to `playnux-launcher/playnux-plugins`:
 
 ```json
 {
   "schemaVersion": 1,
   "entries": [
-    { "id": "store-x", "category": "store", "repository": "acme/playnux-plugins", "...": "..." },
-    { "id": "meta-y", "category": "metadata", "repository": "acme/playnux-plugins", "...": "..." },
-    { "id": "theme-z", "category": "theme", "repository": "acme/playnux-plugins", "...": "..." }
+    { "id": "store-x", "category": "store", "repository": "playnux-launcher/playnux-plugins", "...": "..." },
+    { "id": "meta-y", "category": "metadata", "repository": "playnux-launcher/playnux-plugins", "...": "..." },
+    { "id": "theme-z", "category": "theme", "repository": "playnux-launcher/playnux-plugins", "...": "..." }
   ]
 }
 ```
@@ -144,5 +144,5 @@ node scripts/validate.mjs registry.json .base-registry.json
 - [`SECURITY.md`](SECURITY.md) — what the catalog guarantees and what it does
   not.
 
-Templates, contracts, and `make pack` live in the **Playnux-SDK** repository,
+Templates, contracts, and `make pack` live in the [**Playnux-SDK**](https://github.com/playnux-launcher/playnux-SDK) repository,
 not in the catalog. This repository only contains what was approved.
