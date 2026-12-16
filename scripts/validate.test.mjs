@@ -11,6 +11,8 @@ const good = {
   downloadUrl: "https://github.com/acme/plugins/releases/download/v1.2.0/store-x.zip",
   sha256: "a".repeat(64),
   repository: "acme/plugins",
+  signature: Buffer.alloc(64).toString("base64"),
+  keyId: "official-2026",
 };
 
 function registry(entries) {
@@ -43,6 +45,15 @@ test("rejects a hash that is not a 64-character lowercase SHA-256", () => {
   assert.match(upper.join("\n"), /sha256/);
 });
 
+test("requires a valid Ed25519 signature and keyId", () => {
+  const missing = validateRegistry(registry([{ ...good, signature: undefined }]));
+  assert.match(missing.join("\n"), /signature/);
+  const bad = validateRegistry(registry([{ ...good, signature: "not-base64!" }]));
+  assert.match(bad.join("\n"), /signature/);
+  const key = validateRegistry(registry([{ ...good, keyId: "Bad Key!" }]));
+  assert.match(key.join("\n"), /keyId/);
+});
+
 test("rejects HTTP downloads and URLs with credentials", () => {
   const insecure = validateRegistry(registry([{ ...good, downloadUrl: "http://example.com/a.zip" }]));
   assert.match(insecure.join("\n"), /HTTPS/);
@@ -51,6 +62,13 @@ test("rejects HTTP downloads and URLs with credentials", () => {
     downloadUrl: "https://user:pass@example.com/a.zip",
   }]));
   assert.match(credentials.join("\n"), /credentials/);
+});
+
+test("accepts an HTTPS long description and rejects an insecure readme URL", () => {
+  const valid = validateRegistry(registry([{ ...good, readmeUrl: "https://raw.githubusercontent.com/acme/plugins/main/store-x/README.md" }]));
+  assert.deepEqual(valid, []);
+  const insecure = validateRegistry(registry([{ ...good, readmeUrl: "http://example.com/README.md" }]));
+  assert.match(insecure.join("\n"), /readmeUrl.*HTTPS/);
 });
 
 test("rejects an unknown category and a malformed repository", () => {
