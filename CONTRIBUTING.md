@@ -10,7 +10,7 @@
       bumped the version.
 - [ ] Is the `id` new? Check that nobody else uses that identifier.
 - [ ] You read the contracts and limits in the [**Playnux-SDK**](https://github.com/playnux-launcher/playnux-SDK) repository
-      (`docs/CONTRACTS.md`) and used `make pack` to generate the hash.
+      (`docs/CONTRACTS.md`) and used the artifact and checksum produced by the Plugins release workflow.
 
 ## Step by step
 
@@ -23,14 +23,24 @@
    node --test scripts/validate.test.mjs
    ```
 
-4. Open the PR describing:
+4. For maintainers releasing an approved artifact, sign the entry with the release
+   private key kept in a secure secret (never commit it):
+
+   ```bash
+   PLAYNUX_SIGNING_KEY=<pkcs8-der-base64> node scripts/sign-release.mjs \
+     --registry registry.json --key-id official-2026 --id <plugin-id>
+   ```
+
+   The entry gets `signature` and `keyId`; Playnux embeds only public keys and
+   verifies identity, version, and SHA-256 before install and before loading.
+5. Open the PR describing:
    - what the plugin/theme does;
    - the published version;
    - the Release link;
    - the command used to generate the SHA-256.
-5. CI compares against the base branch. If the same version appears with another
-   hash, the PR is rejected. Do not try to bypass it: bump the version.
-6. After the merge, the item is accepted by Playnux.
+6. CI compares against the base branch. If the same version appears with another
+   hash/signature, the PR is rejected. Do not try to bypass it: bump the version.
+7. After the merge, the item is accepted by Playnux.
 
 ## What is not accepted
 
@@ -45,6 +55,8 @@
 
 ## Review
 
-The maintainer checks the `registry.json` diff, the Release link, and the hash.
-CI is mandatory but does not replace human review: a valid hash only proves that
-the file is the one that was submitted, not that it is safe.
+The maintainer checks the `registry.json` diff, the Release link, the hash, and
+the signature. CI is mandatory but does not replace human review: a valid hash or
+signature only proves that the file is the one that was approved and signed, not
+that it is safe. A Playnux build trusts only the public keys embedded in the app;
+key rotation uses a new `keyId` and keeps old public keys while old entries exist.
