@@ -30,7 +30,8 @@
         "category",
         "version",
         "downloadUrl",
-        "sha256"
+        "sha256",
+        "signature"
       ],
       "properties": {
         "id": {
@@ -67,6 +68,16 @@
           "pattern": "^[a-f0-9]{64}$",
           "description": "Lowercase SHA-256 of the exact artifact approved in the PR."
         },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "description": "Base64 Ed25519 signature by the release key over id, version, and SHA-256."
+        },
+        "keyId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "description": "Identifier of the release public key used to verify signature."
+        },
         "repository": {
           "type": "string",
           "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
@@ -75,6 +86,13 @@
         "description": {
           "type": "string",
           "maxLength": 280
+        },
+        "readmeUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "pattern": "^https://",
+          "description": "HTTPS URL of the package's Markdown long description."
         },
         "homepage": {
           "type": "string",

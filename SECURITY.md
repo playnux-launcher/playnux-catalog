@@ -2,7 +2,20 @@
 
 ## What the catalog guarantees
 
-- Playnux installs only the **exact artifact** whose SHA-256 is in `registry.json`.
+- Playnux installs only the **exact artifact** whose SHA-256 is in `registry.json`,
+  and verifies the release Ed25519 signature over id, version, and SHA-256.
+- The signature is checked when downloading and again from the installed
+  `playnux-signature.json` sidecar before the `.so` is opened. New catalog installs
+  retain the exact signed ZIP and compare the installed `.so` with that archive;
+  a replaced binary is rejected. Older installs without the retained ZIP continue
+  to load after sidecar verification until reinstalled. Unsigned
+  packages are accepted only when installed locally/for development, not from the
+  catalog.
+- This detects replacement while the integrity files remain present. It cannot
+  stop the same user from deleting both the sidecar/archive or modifying the app;
+  native plugins still run with the user's permissions and are not sandboxed.
+- Release private keys stay outside the app and repository; rotation uses a new
+  `keyId` while old public keys remain embedded for existing entries.
 - The displayed version is the version approved in the merge; there is no moving
   "latest".
 - If the package changes after the merge while keeping the same version, the hash
@@ -39,6 +52,19 @@ The manifest capabilities gate what the **Core** hands over:
 The plugin never receives a refresh token: the Core refreshes OAuth and provides
 only the access token. Settings marked as secret are encrypted and never return to
 the UI.
+
+## Local key storage
+
+Store sessions are encrypted with AES-256-GCM. The local encryption key is kept
+in the OS keyring through Secret Service/KWallet (Linux), Credential Manager
+(Windows), or Keychain (macOS). When no keyring service is available, Playnux
+  falls back to the legacy `playnux.db.key` file with `0600` permissions; the
+  database API retains the fallback status. Legacy file keys are migrated to the keyring and the file is
+removed only after the keyring write succeeds. The key is never shared with a
+plugin. A copied database without its key cannot decrypt saved sessions, and
+tampered ciphertext fails authentication. Package signatures prove who signed a
+release, not that the plugin is sandboxed: a native `.so` still runs with the
+user's permissions and can access files and memory.
 
 ## Theme packages
 

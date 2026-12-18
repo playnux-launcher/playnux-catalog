@@ -13,28 +13,29 @@ const SEMVER = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z
 const SHA256 = /^[a-f0-9]{64}$/;
 const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const CATEGORIES = new Set(["store", "metadata", "misc", "theme"]);
+const KEY_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 
 function fail(errors, message) {
   errors.push(message);
 }
 
-function validateUrl(errors, where, value) {
+function validateUrl(errors, where, value, field = "downloadUrl") {
   if (typeof value !== "string" || value.length === 0) {
-    fail(errors, `${where}: downloadUrl is required`);
+    fail(errors, `${where}: ${field} is required`);
     return;
   }
   let url;
   try {
     url = new URL(value);
   } catch {
-    fail(errors, `${where}: downloadUrl is not a valid URL`);
+    fail(errors, `${where}: ${field} is not a valid URL`);
     return;
   }
   if (url.protocol !== "https:") {
-    fail(errors, `${where}: downloadUrl must use HTTPS`);
+    fail(errors, `${where}: ${field} must use HTTPS`);
   }
   if (url.username || url.password) {
-    fail(errors, `${where}: downloadUrl cannot contain credentials`);
+    fail(errors, `${where}: ${field} cannot contain credentials`);
   }
 }
 
@@ -104,11 +105,24 @@ export function validateRegistry(registry) {
     if (typeof entry.sha256 !== "string" || !SHA256.test(entry.sha256)) {
       fail(errors, `${where}: sha256 must have 64 lowercase hex characters`);
     }
+    if (typeof entry.signature !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(entry.signature) ||
+        Buffer.from(entry.signature, "base64").length !== 64) {
+      fail(errors, `${where}: signature must be a 64-byte base64 Ed25519 signature`);
+    }
+    if (entry.keyId !== undefined && (typeof entry.keyId !== "string" || !KEY_ID.test(entry.keyId))) {
+      fail(errors, `${where}: invalid keyId`);
+    }
     if (entry.repository !== undefined && (typeof entry.repository !== "string" || !REPOSITORY.test(entry.repository))) {
       fail(errors, `${where}: repository must use the owner/repo format`);
     }
     if (entry.homepage !== undefined) {
-      validateUrl(errors, where, entry.homepage);
+      validateUrl(errors, where, entry.homepage, "homepage");
+    }
+    if (entry.readmeUrl !== undefined) {
+      validateUrl(errors, where, entry.readmeUrl, "readmeUrl");
+      if (typeof entry.readmeUrl === "string" && entry.readmeUrl.length > 2048) {
+        fail(errors, `${where}: readmeUrl must be at most 2048 characters`);
+      }
     }
     if (entry.description !== undefined && (typeof entry.description !== "string" || entry.description.length > 280)) {
       fail(errors, `${where}: description must be at most 280 characters`);
@@ -143,7 +157,7 @@ export function validateImmutability(next, previous) {
       fail(errors, `${entry.id}: version ${entry.version} is older than the published ${old.version}`);
       continue;
     }
-    if (entry.version === old.version && (entry.sha256 !== old.sha256 || entry.downloadUrl !== old.downloadUrl)) {
+    if (entry.version === old.version && (entry.sha256 !== old.sha256 || entry.downloadUrl !== old.downloadUrl || entry.signature !== old.signature || entry.keyId !== old.keyId)) {
       fail(errors, `${entry.id}: version ${old.version} was already published; bump the version instead of changing the hash/URL`);
     }
   }
