@@ -7,8 +7,9 @@ approved when the Pull Request is merged.
 ## What goes into the catalog
 
 The catalog lists only **external** plugins and themes already published as an
-artifact in a Release. Playnux embeds only local/manual support; stores and
-metadata are installed as `plugin.so` and loaded at runtime.
+artifact in a Release. Playnux embeds only built-in Local games, built-in
+Emulation, and manual input; stores and metadata are installed as `plugin.so`
+and loaded at runtime.
 
 ## `registry.json` format
 

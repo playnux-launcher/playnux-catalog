@@ -46,8 +46,12 @@ The manifest capabilities gate what the **Core** hands over:
 - `filesystem`: file search and reads executed by the Core, with size, depth, and
   quantity limits; the interface is only given to a plugin that declares it.
 - `web_login`: the store's official login window.
-- `library` / `launch`: games and launch commands.
+- `library` / `launch` / `install` / `uninstall`: games, launch commands, and
+  store install/uninstall commands.
+- `local_library`: local candidate discovery for built-in Local games.
+- `emulators`: emulator profiles and ROM folders for built-in Emulation.
 - `info` / `artwork`: metadata and images.
+- `compatibility` / `anti_cheat`: per-game compatibility and anti-cheat data.
 
 The plugin never receives a refresh token: the Core refreshes OAuth and provides
 only the access token. Settings marked as secret are encrypted and never return to
