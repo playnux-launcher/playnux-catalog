@@ -3,7 +3,7 @@
 //
 // Usage:
 //   PLAYNUX_SIGNING_KEY=<pkcs8-der-base64> node scripts/sign-release.mjs \
-//     [--registry registry.json] [--key-id official-2026] [--id <id>]
+//     [--registry registry.json] [--key-id official-2026-2] [--id <id>]
 //
 // The canonical payload is:
 //   playnux-package-v1\n<id>\n<version>\n<sha256>
@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 let registryPath = "registry.json";
-let keyId = "official-2026";
+let keyId = "official-2026-2";
 let onlyId = "";
 let keyBase64 = process.env.PLAYNUX_SIGNING_KEY || "";
 for (let i = 0; i < args.length; i++) {
