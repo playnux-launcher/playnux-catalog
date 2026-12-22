@@ -42,7 +42,9 @@
       "description": "Epic library through Heroic/Legendary and web sign-in.",
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/epic/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "signature": "Mrq22Ai4bsJgdStFAyNgbj3Ttz0iq+F0dsMShD8UnIKtHYBM13+8TcQUe/16Rz+1sMT+5ll1dHTxN2iEdvVsAw==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "gog",
@@ -55,7 +57,9 @@
       "description": "GOG library through Heroic and web sign-in.",
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/gog/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "signature": "23dp8/WCX96dEVpo6fUnfpsOPuazl/Jt1eN1K1vp2qDDb6YwhVeXvWatkHpaMNYcCLr+hgGXwagYEyeiqO5qAw==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "igdb",
@@ -98,7 +102,9 @@
       "description": "Local Steam library and web sign-in.",
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/steam/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "signature": "hSbgz2vYG1OBWMUfw6nLwJbMSLuJ1iu9pSIBMnnMwVUx+d4c9waFzSNZ7fxLMIU7EcIS6D+eeVBRqGdkDyw9AA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "steamgriddb",
