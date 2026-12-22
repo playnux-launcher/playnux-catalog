@@ -13,8 +13,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/anticheat/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "FHPI5nZBAixaCNClKQCiCINgxuMyKGYNC8FCisLitYHvczanaoEVi5y49fu0QfvY7SLchFw4DS71DpYKoM/FBw==",
-      "keyId": "official-2026"
+      "signature": "lBS5mN0RJgQFtJDuw9Azyb9s1Oi2p0D0zUVkkU94+itBR4jQeBGt0HfPSlQpgeYRLFGuWplzRLnjmaXLMOY2AQ==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "compatibility",
@@ -28,8 +28,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/compatibility/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "hEVPWv42xWFWM/8k+szSTFiclzH3RcPhP263fCkAo5iS/SkDxmXJ1+iUcrEv5zX7xSf96ym4tDC/blko9ZV5Aw==",
-      "keyId": "official-2026"
+      "signature": "uIoFVt45mrZzavi29Ro1BLIpCwseIrH23ba9dykClUduuAPP2E1mekgd1ob385YP/kIc1Y5DaOuOuNrsNsAEDA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "epic",
@@ -43,8 +43,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/epic/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "TwSSVNd/t8uhu+AbgCo6OuExvF1ywdJ0mqnzym0Z0vO5oC9wIXF4MaRTparPrBjjxRmTq+zKbCAmK8idXC7LDg==",
-      "keyId": "official-2026"
+      "signature": "cTpiiC5S151aBFm5qYsuiX6weIGsIOSdWOT6ptL5jL0PQw/GiExGsr6Si2fZU+mrZ9mkk4kHrJjXGXSLTIqpBA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "gog",
@@ -58,8 +58,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/gog/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "0kGdi0PUiDWBbRFLS04s48fvKkIwjxHPVfgHTaL+U4v3S+9M8/oOYkRbr/Y0rVMji0o3zP5mDHnWvPY0YcufCg==",
-      "keyId": "official-2026"
+      "signature": "YlfpSO9tyvq/exC7bZB/EQ2YZve1417u3IXfgJJwCbo6xugqmojlrk+OC42lPtfwKwAE9BG2kZ1v2OGU0omIAw==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "igdb",
@@ -73,8 +73,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/igdb/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "/TyOM986y8xVNOeAL53H0amtfImR6Ja/RL/X7hT7WvOgfVn193JJfBQUo1jZNBzxIJnfwHVAWmcbOW6NYvnpDQ==",
-      "keyId": "official-2026"
+      "signature": "oMUAxtUrAxLizBZC8hwg9VOK3RUjGicXMoZst6FWKg+N9TSX6kHeLl7MyBtwEKBIswSj2a+AP+bHfLbkOgnLDA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "protondb",
@@ -88,8 +88,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/protondb/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "QD53DOdhIWNNGxtZpUYcCjLQnSswfZYWGYU7s50CPr5/L9O4LC4SLn28javgSsGdtcBDNz+sEhQTwFY74dvpDw==",
-      "keyId": "official-2026"
+      "signature": "gCXToTfJX2rLwglDLs9dSFN0GIZBxVOfkTO0sJRIh1HTdjgD4LqEJbjmn6+wY6osMdX/tPV0d4MXGQmB0tArCA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "steam",
@@ -103,8 +103,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/steam/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "BrucIS4//Vydi6aWNfoh4ezXm64/3KdX3wUC69XDHSLJpLCdWaDt18JC7yIDcBVZVxFAcOqJuGBvqDPL/MTZDQ==",
-      "keyId": "official-2026"
+      "signature": "c0Yd4fClf5b9vKGt/9Fj3YkxQTb9KYsOWxo1ZT3r1xqHLmvBDc7/zjV1hsMa4SgrOHPk8SenhIWKYxB+mnYuBw==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "steamgriddb",
@@ -118,8 +118,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/plugins/steamgriddb/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "Ag36rDAif67Hi3xy3wSANEW5rY4Y5cl+9MWuA8z3bXz8eRdDtbaJSnoXwRmtEDaGY4gYnNeqNgP+ho3Maa+rAw==",
-      "keyId": "official-2026"
+      "signature": "/AYr9jVZlRxQ4BK5O3gN7A6RS3NZ8YrsbI8pg1AO4lE/VNarhpIJoJIJ7qqevOycnPt+I1XbdCNVtojVV7GyBA==",
+      "keyId": "official-2026-2"
     },
     {
       "id": "steam-theme",
@@ -133,8 +133,8 @@
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/themes/steam-theme/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
       "updated": "2026-12-21",
-      "signature": "FHPI5nZBAixaCNClKQCiCINgxuMyKGYNC8FCisLitYHvczanaoEVi5y49fu0QfvY7SLchFw4DS71DpYKoM/FBw==",
-      "keyId": "official-2026"
+      "signature": "HT+M6YiuEfWzqQ792BvspXLA9DOHisd5PaGHixA+HWJlh9QwQQVJNp7wUmu884+weYZ87VmigEMNj5Q0MievBw==",
+      "keyId": "official-2026-2"
     }
   ]
 }
