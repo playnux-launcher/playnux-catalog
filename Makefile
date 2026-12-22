@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-KEY_ID ?= official-2026
+KEY_ID ?= official-2026-2
 ID ?=
 ID_ARG = $(if $(strip $(ID)),--id "$(ID)",)
 

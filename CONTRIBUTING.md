@@ -28,7 +28,7 @@
 
    ```bash
    PLAYNUX_SIGNING_KEY=<pkcs8-der-base64> node scripts/sign-release.mjs \
-     --registry registry.json --key-id official-2026 --id <plugin-id>
+     --registry registry.json --key-id official-2026-2 --id <plugin-id>
    ```
 
    The entry gets `signature` and `keyId`; Playnux embeds only public keys and
