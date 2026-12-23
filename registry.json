@@ -125,14 +125,14 @@
       "id": "steam-theme",
       "name": "Steam-like",
       "category": "theme",
-      "version": "0.1.0-alpha",
-      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/steam-theme-v0.1.0-alpha/steam-theme-0.1.0-alpha.zip",
-      "sha256": "47927a8e5674c0802660cb5dd3771047df9650ac93d6207586b14267394fa151",
+      "version": "0.1.1-alpha",
+      "downloadUrl": "https://github.com/playnux-launcher/playnux-plugins/releases/download/steam-theme-v0.1.1-alpha/steam-theme-0.1.1-alpha.zip",
+      "sha256": "d2951e8fb62bb19116ce604f8263b0b70cafbfbcad735fc37525299e88e75f41",
       "repository": "playnux-launcher/playnux-plugins",
       "description": "Experimental Steam-style library theme. Alpha release; some visual details are still being refined.",
       "readmeUrl": "https://raw.githubusercontent.com/playnux-launcher/playnux-plugins/main/themes/steam-theme/README.md",
       "homepage": "https://github.com/playnux-launcher/playnux-plugins",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "signature": "HT+M6YiuEfWzqQ792BvspXLA9DOHisd5PaGHixA+HWJlh9QwQQVJNp7wUmu884+weYZ87VmigEMNj5Q0MievBw==",
       "keyId": "official-2026-2"
     }
